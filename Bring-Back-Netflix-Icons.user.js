@@ -20,7 +20,7 @@
   // Shown once after an update. Change both lines with each release.
   const WHATS_NEW = {
     version: '3.6.1',
-    text: '43 new icons added recently, including the classic Kids stripes.'
+    text: '43 new icons added recently.'
   };
 
   // ═══════════════════════════════════════════════════════════════
