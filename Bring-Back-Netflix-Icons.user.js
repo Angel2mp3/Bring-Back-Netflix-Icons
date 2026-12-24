@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Bring Back Netflix Icons
 // @namespace    https://www.netflix.com/
-// @version      3.6.0
+// @version      3.6.1
 // @description  Brings back 1028 retired Netflix profile icons from 108 shows/categories
 // @author       Angel
 // @match        https://www.netflix.com/*
@@ -16,6 +16,12 @@
 
 (function () {
   'use strict';
+
+  // Shown once after an update. Change both lines with each release.
+  const WHATS_NEW = {
+    version: '3.6.1',
+    text: '43 new icons added recently, including the classic Kids stripes.'
+  };
 
   // ═══════════════════════════════════════════════════════════════
   //  ICON DATABASE — Organized by Show/Category
@@ -1275,6 +1281,7 @@ const ICON_DATABASE = {
    //  Maps UUID → image URL for 1018 icons
   // ═════════════════════════════════════════════════════════════
   const AVATAR_IMAGE_URLS = {
+    "icon36": "https://occ-0-3033-3466.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABfJQHerxSpOlGA0ZE9OnokQOgscrF4JOO5cTzs0YHh8ptDmLOuD8U1M9TnQST2B6Vlfo-VheQwh9Jf5r6CriFR7hnF2RAway9g.png?r=f55",
     "01027550-b1d9-11eb-b9be-0e3c3c45977b": "https://occ-0-8782-2219.1.nflxso.net/dnm/api/v6/vN7bi_My87NPKvsBoib006Llxzg/AAAABTmqXTOMU-F0KZgOVnOOMmQgywysKJFFucBikFXp8sQHsvJeMMnNAymzlYZcH5nOt3j18egkX0cy5NQAZ3Yxiqq5v5ZI9wg42Q.png?r=8e0",
     "010fdec0-6e14-11ea-b451-0a9e15a005bb": "https://occ-0-8782-2219.1.nflxso.net/dnm/api/v6/vN7bi_My87NPKvsBoib006Llxzg/AAAABQ-qpyR4ZQV8gJ34aN0mVfOwjMiuUQRYDoQl05M27vi7xTDX7Vj-LyVO6mj82q3QF5eMS6ncbkggYVcndKS-Y0_O_SVvRkp06Q.png?r=37e",
     "04dd36b1-0076-11ec-8523-12dd80b26a6b": "https://occ-0-8782-2219.1.nflxso.net/dnm/api/v6/vN7bi_My87NPKvsBoib006Llxzg/AAAABbGFW3wQDT_CzSAJFfnzBvw4vG6BnjXT_igdOgKY-zGwjrL0HjFBZOrF7JGIQDWaThvIF-yJ_iVcyxp6WLWJ_5db4Rc1sQut2g.png?r=7ed",
@@ -2357,6 +2364,35 @@ const ICON_DATABASE = {
       fill: white;
     }
 
+    /* One-time update note, above the trigger button */
+    #rnfi-whatsnew {
+      position: fixed;
+      bottom: 92px;
+      right: 24px;
+      z-index: 99999;
+      max-width: 260px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      background: #141414;
+      color: #ddd;
+      border: 1px solid #333;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+    #rnfi-whatsnew button {
+      background: none;
+      border: none;
+      color: #999;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0;
+      cursor: pointer;
+    }
+
     /* Modal overlay */
     #rnfi-overlay {
       display: none;
@@ -3027,6 +3063,23 @@ const ICON_DATABASE = {
 
     // Populate category dropdown
     populateCategories();
+
+    showWhatsNew(trigger);
+  }
+
+  function showWhatsNew(trigger) {
+    if (localStorage.getItem('rnfi-seen-version') === WHATS_NEW.version) return;
+    localStorage.setItem('rnfi-seen-version', WHATS_NEW.version);
+
+    const note = document.createElement('div');
+    note.id = 'rnfi-whatsnew';
+    note.setAttribute('role', 'status');
+    note.innerHTML = `<span><strong>Updated to ${WHATS_NEW.version}</strong><br>${WHATS_NEW.text}</span><button aria-label="Dismiss">&times;</button>`;
+    document.body.appendChild(note);
+
+    const dismiss = () => note.remove();
+    note.querySelector('button').addEventListener('click', dismiss);
+    trigger.addEventListener('click', dismiss);
   }
 
   function buildModalHTML() {
@@ -3132,7 +3185,7 @@ const ICON_DATABASE = {
         <div class="rnfi-grid">`;
 
       icons.forEach(icon => {
-        const uuid = icon.key.split('|')[1];
+        const uuid = icon.key.split('|')[1] || icon.key; // legacy iconNN keys have no UUID
         const color = getColorForString(icon.key);
         const initials = getInitials(icon.name);
         const isSelected = selectedKey === icon.key;

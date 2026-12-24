@@ -2,7 +2,7 @@
 
 > A powerful userscript that brings back **1028 retired Netflix profile icons** across 108 shows and categories — set server-side, so they appear on every device you own.
 > 
-[![Version](https://img.shields.io/badge/Version-v3.6.0-red?style=flat-square)](https://github.com/Angel2mp3)
+[![Version](https://img.shields.io/badge/Version-v3.6.1-red?style=flat-square)](https://github.com/Angel2mp3)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fuserscript-install-tracker.vercel.app%2Fapi%2Fbadge%3Frepo%3DBringBackNetflixIcons&style=flat-square&color=black)](https://userscript-install-tracker.vercel.app/api/count?repo=BringBackNetflixIcons)
 
