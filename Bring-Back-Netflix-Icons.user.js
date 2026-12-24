@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Bring Back Netflix Icons
 // @namespace    https://www.netflix.com/
-// @version      3.5.2
-// @description  Brings back 985 retired Netflix profile icons from 103 shows/categories
+// @version      3.6.0
+// @description  Brings back 1028 retired Netflix profile icons from 108 shows/categories
 // @author       Angel
 // @match        https://www.netflix.com/*
 // @grant        none
@@ -29,6 +29,7 @@ const ICON_DATABASE = {
     { name: "Violet", key: "AVATAR|ab5c32b1-6070-11e8-97da-12594e8d4930|en|US|80050008" },
     { name: "Lemony Snicket", key: "AVATAR|ab5be491-6070-11e8-97da-12594e8d4930|en|US|80050008" },
     { name: "Carmelita Spats", key: "AVATAR|ab530af0-6070-11e8-97da-12594e8d4930|en|US|80050008" },
+    { name: "Esmé Squalor", key: "AVATAR|ab5c0ba0-6070-11e8-97da-12594e8d4930|en|ZA|80050008" },
   ],
   "Aggretsuko": [
     { name: "Death Metal Retsuko", key: "AVATAR|2eb2cea0-8d6e-11e9-9f0b-0e41a336d5f6|en|US|80198505" },
@@ -117,8 +118,10 @@ const ICON_DATABASE = {
     { name: "Azula", key: "AVATAR|3dde52c0-c6d8-11ee-a079-123dc585507d|en|US|80237957" },
   ],
   "B: The Beginning": [
-    { name: "Lily", key: "AVATAR|44a202f0-69dc-11e8-ad1d-0ad2c4ea918a|en|US|80097594" },
+    { name: "Keith", key: "AVATAR|44992950-69dc-11e8-ad1d-0ad2c4ea918a|en|US|80097594" },
     { name: "Koku", key: "AVATAR|44a1b4d0-69dc-11e8-ad1d-0ad2c4ea918a|en|US|80097594" },
+    { name: "Lily", key: "AVATAR|44a202f0-69dc-11e8-ad1d-0ad2c4ea918a|en|US|80097594" },
+    { name: "Killer B", key: "AVATAR|44a1dbe0-69dc-11e8-ad1d-0ad2c4ea918a|en|US|80097594" },
   ],
   "Beauty in Black": [
     { name: "Mallory", key: "AVATAR|829971a0-8aa0-11f0-814f-12c90acfaea7|en|US|81760387" },
@@ -191,6 +194,15 @@ const ICON_DATABASE = {
     { name: "Jakoby", key: "AVATAR|ff922090-65db-11e8-af4b-0e966de53ba2|en|US|80119234" },
     { name: "Elf", key: "AVATAR|0e429ec0-766d-11e8-a4c6-12c06b503b8e|en|US|80119234" },
     { name: "Wand", key: "AVATAR|ffab4de0-65db-11e8-af4b-0e966de53ba2|en|US|80119234" },
+  ],
+  "BTS": [
+    { name: "j-hope", key: "AVATAR|866a17f0-221a-11f1-8fb1-0afffb8d9f1d|en|CH|82157128" },
+    { name: "Jimin", key: "AVATAR|866a6610-221a-11f1-a258-0ecee36bd0e5|en|CA|82157128" },
+    { name: "Jin", key: "AVATAR|866a17f0-221a-11f1-b552-12980821e0db|en|US|82157128" },
+    { name: "Jungkook", key: "AVATAR|866a17f2-221a-11f1-b552-12980821e0db|en|US|82157128" },
+    { name: "RM", key: "AVATAR|868010f0-221a-11f1-9eed-0eeabd561157|en|US|82157128" },
+    { name: "Suga", key: "AVATAR|866a6610-221a-11f1-ae19-120a67f64111|en|US|82157128" },
+    { name: "V", key: "AVATAR|866a3f00-221a-11f1-8616-126330ccac6d|en|PH|82157128" },
   ],
   "Bubble": [
     { name: "Bubble", key: "AVATAR|83efe730-bd00-11ec-a2bb-0ad57ac8d41b|ja|US|81345945" },
@@ -407,6 +419,9 @@ const ICON_DATABASE = {
     { name: "Ustaadji", key: "AVATAR|b8227c90-0d74-11ef-be34-1217f8b195b7|en|US|81122198" },
     { name: "Qudsia Begum", key: "AVATAR|b8227c90-0d74-11ef-aa7b-12ad2a9d7ff3|en|US|81122198" },
   ],
+  "House of Cards": [
+    { name: "Upside Down American Flag", key: "AVATAR|7c3119c0-4d82-11e8-bba1-0ac0a59f739c|en|GB|70178217" },
+  ],
   "International Womens Day": [
     { name: "Malorie - IWD", key: "AVATAR|b5e1d190-5a6a-11ea-978d-0e58ee5eaa57|en|US|80057281" },
     { name: "Jen - IWD", key: "AVATAR|d1cd13a0-5a6b-11ea-978d-0e58ee5eaa57|en|US|80057281" },
@@ -460,6 +475,18 @@ const ICON_DATABASE = {
     { name: "Kindergartener", key: "AVATAR|b5c7df50-833e-11ee-a5df-0a42d69abbf1|en|US|81218917" },
     { name: "Cole", key: "AVATAR|b5c7df50-833e-11ee-b9ea-0ab921b4aaaf|en|US|81218917" },
     { name: "Anthony", key: "AVATAR|b5c82d70-833e-11ee-8d41-0a825b569bd5|en|US|81218917" },
+  ],
+  "Little House on the Prairie": [
+    { name: "Caroline Ingalls", key: "AVATAR|a3d3d231-7987-11f1-bd67-12cd0382d26d|en|US|81748089" },
+    { name: "Charles Ingalls", key: "AVATAR|a3d42050-7987-11f1-a82f-0afff59bf9b1|en|US|81748089" },
+    { name: "Dr. George Tann", key: "AVATAR|a3b8f730-7987-11f1-8201-0ecdc6237597|en|US|81748089" },
+    { name: "Good Eagle", key: "AVATAR|a3ba56c0-7987-11f1-a69c-0ef0933a70e5|en|US|81748089" },
+    { name: "Jack", key: "AVATAR|a3ba56c0-7987-11f1-a327-0ec58d637eed|en|US|81748089" },
+    { name: "John Edwards", key: "AVATAR|a3b91e40-7987-11f1-ba76-0ec461c33a95|en|US|81748089" },
+    { name: "Laura Ingalls", key: "AVATAR|a3d2e7d0-7987-11f1-b24f-0afffb48e505|en|US|81748089" },
+    { name: "Mary Ingalls", key: "AVATAR|a3cf3e50-7987-11f1-978e-1202d408864b|en|US|81748089" },
+    { name: "White Sun", key: "AVATAR|a3ba7dd0-7987-11f1-83f2-0e7045805353|en|US|81748089" },
+    { name: "William Mitchell", key: "AVATAR|a3b8f730-7987-11f1-9ae1-12f3a37143a1|en|US|81748089" },
   ],
   "Lost in Space": [
     { name: "Dr. Smith", key: "AVATAR|0805d800-65ca-11e8-ae54-0a10cd70d4b8|en|US|80104198" },
@@ -526,6 +553,12 @@ const ICON_DATABASE = {
     { name: "Lisboa", key: "AVATAR|b4ef2330-a8ec-11e9-b839-12b620516676|en|US|80192098" },
     { name: "Berlin", key: "AVATAR|b4efbf70-a8ec-11e9-b839-12b620516676|en|US|80192098" },
     { name: "Palermo", key: "AVATAR|b4ef2331-a8ec-11e9-b839-12b620516676|en|US|80192098" },
+    { name: "Tokio (Alt)", key: "AVATAR|b4eefc20-a8ec-11e9-b839-12b620516676|en|US|80192098" },
+    { name: "Mask (Alt)", key: "AVATAR|b4ea4130-a8ec-11e9-b839-12b620516676|en|US|80192098" },
+    { name: "Nairobi (Alt)", key: "AVATAR|b4ef4a40-a8ec-11e9-b839-12b620516676|en|US|80192098" },
+    { name: "Professor (Alt)", key: "AVATAR|7c449010-606d-11e8-8067-0e0ffebbc298|en|US|80192098" },
+    { name: "Denver (Alt)", key: "AVATAR|7c449011-606d-11e8-8067-0e0ffebbc298|en|US|80192098" },
+    { name: "Berlin (Alt)", key: "AVATAR|7c3b8f60-606d-11e8-8067-0e0ffebbc298|en|US|80192098" },
   ],
   "My Little Pony": [
     { name: "Sunny", key: "AVATAR|fbb4b4c0-11cb-11ec-94ec-0ee6d9a4fe69|en|US|81020561" },
@@ -581,6 +614,10 @@ const ICON_DATABASE = {
     { name: "Purple Smile", key: "AVATAR|a3476c12-4d66-11e8-9b92-0e371416d380|en|US|80148069" },
     { name: "Pink Smile", key: "AVATAR|a3480850-4d66-11e8-9b92-0e371416d380|en|US|80148069" },
     { name: "Blue Classic Icon", key: "AVATAR|14379961-36c7-11e8-b308-0e1f42e0af2a|en|US|80148069" },
+    { name: "Kids (Classic Stripes)", key: "icon36" },
+  ],
+  "Okja": [
+    { name: "Elephant", key: "AVATAR|e50403b0-65bd-11e8-b769-0e3070d7012e|en|GB|80091936" },
   ],
   "On My Block": [
     { name: "Jamal", key: "AVATAR|a6471821-6d27-11e9-a5e8-0a01408ed2ba|en|US|80117414" },
@@ -680,6 +717,7 @@ const ICON_DATABASE = {
     { name: "Snorlax", key: "AVATAR|a4f481a0-960e-11ee-b403-0a7dd8f59aa5|en|NZ|81186864" },
     { name: "Dedenne", key: "AVATAR|a4f481a0-960e-11ee-8784-0a76587d86ed|en|NZ|81186864" },
     { name: "Lampent", key: "AVATAR|a4f481a0-960e-11ee-ac33-0a91394b1eb9|en|NZ|81186864" },
+    { name: "Luxray", key: "AVATAR|71775ed0-796d-11f0-9314-0e53ee5bcfa7|en|US|81186864" },
   ],
   "Project Mc2": [
     { name: "McKeyla", key: "AVATAR|4488aa50-65c5-11e8-a8b0-124c25889740|en|US|80068609" },
@@ -740,6 +778,7 @@ const ICON_DATABASE = {
     { name: "Rosita", key: "AVATAR|990b2ea1-b904-11f0-a72c-12b1a8be40f9|en|US|81227789" },
     { name: "Gonger", key: "AVATAR|990ba3d0-b904-11f0-b140-12866b23afcb|en|US|81227789" },
     { name: "Rocco", key: "AVATAR|990ae080-b904-11f0-b365-0affe73d3c11|en|US|81227789" },
+    { name: "Zoe", key: "AVATAR|990b7cc1-b904-11f0-8630-0afffa742eb9|en|US|83075543" },
   ],
   "Sex Education": [
     { name: "Otis", key: "AVATAR|820ace91-0076-11ec-8dbe-0a773bb2ed83|en|US|80197526" },
@@ -865,6 +904,8 @@ const ICON_DATABASE = {
     { name: "X Button", key: "AVATAR|af8867c0-bca6-11ef-a1a8-0affeff37ee3|en|US|81105887" },
     { name: "Carousel Horse", key: "AVATAR|af7b4860-bca6-11ef-91c0-0affc676d28d|en|US|81105887" },
     { name: "Gong-gi", key: "AVATAR|af7b4860-bca6-11ef-97fc-0affd426da29|en|US|81105887" },
+    { name: "Ali", key: "AVATAR|6b3a8ef1-2c48-11ec-8e53-0a3feb542923|en|US|81105887" },
+    { name: "Sang-woo", key: "AVATAR|0c83bb70-2c48-11ec-ace1-0e0d9186408b|en|US|81105887" },
   ],
   "Stranger Things S1": [
     { name: "S1 Demogorgon", key: "AVATAR|491c4850-7eeb-11f0-bb3b-0e3671265861|en|US|80057281" },
@@ -1054,6 +1095,17 @@ const ICON_DATABASE = {
     { name: "James (Suit)", key: "AVATAR|17a4eb40-0fdb-11ea-b451-0a9e15a005bb|en|US|80175722" },
     { name: "Alyssa", key: "AVATAR|17a47610-0fdb-11ea-b451-0a9e15a005bb|en|US|80175722" },
   ],
+  "The Gentlemen": [
+    { name: "Bobby Glass", key: "AVATAR|b5b786f9-91c3-11f1-aa87-0e7e270e54fb|en|US|81437051" },
+    { name: "Charlotte Horniman", key: "AVATAR|b5b7ae00-91c3-11f1-bdfa-0affef471bb1|en|US|81437051" },
+    { name: "Eddie Horniman", key: "AVATAR|b5a29f60-91c3-11f1-aa87-0e7e270e54fb|en|US|81437051" },
+    { name: "Freddie Horniman", key: "AVATAR|b5a1dc11-91c3-11f1-9909-122796170fc3|en|US|81437051" },
+    { name: "Geoff", key: "AVATAR|b5a20320-91c3-11f1-bdfa-0affef471bb1|en|US|81437051" },
+    { name: "Jack Glass", key: "AVATAR|b5b64e70-91c3-11f1-aa87-0e7e270e54fb|en|US|81437051" },
+    { name: "Jimmy", key: "AVATAR|b5b5d940-91c3-11f1-bba8-0affc3b8a647|en|US|81437051" },
+    { name: "Lady Sabrina", key: "AVATAR|b5a1dc10-91c3-11f1-952b-0affefd66861|en|US|81437051" },
+    { name: "Stanley Johnston", key: "AVATAR|b5a25140-91c3-11f1-8092-0affe9332b47|en|US|81437051" },
+  ],
   "The Grimm Variations": [
     { name: "The Dad", key: "AVATAR|debb9d20-9814-11ef-8d1e-12a094930e1b|en|US|81686180" },
     { name: "The Hunter", key: "AVATAR|deae56b0-9814-11ef-9eec-127d69dfb5c5|en|US|81686180" },
@@ -1111,6 +1163,7 @@ const ICON_DATABASE = {
     { name: "Yennefer (S4)", key: "AVATAR|2e3d8940-9f20-11f0-a7c0-0e8e6f29d335|en|US|80189685" },
     { name: "Jaskier (S4)", key: "AVATAR|2e3d3b20-9f20-11f0-b386-0afff38d6f31|en|US|80189685" },
     { name: "Roach (S4)", key: "AVATAR|2e3d3b20-9f20-11f0-b588-0affc926ad3f|en|US|80189685" },
+    { name: "Geralt (S4)", key: "AVATAR|2e3d6231-9f20-11f0-8204-0e226f5880bf|en|US|80189685" },
   ],
   "Transformers: War for Cybertron": [
     { name: "Optimus Prime", key: "AVATAR|fdf5d7b0-d1e3-11ea-9c43-0e0cbca8b283|en|US|81002438" },
@@ -2240,6 +2293,35 @@ const ICON_DATABASE = {
     "ff922090-65db-11e8-af4b-0e966de53ba2": "https://occ-0-8782-2219.1.nflxso.net/dnm/api/v6/vN7bi_My87NPKvsBoib006Llxzg/AAAABdoCBLcLuwzeXarR0Vu3VG3EbCgAu9GrzjVXVvp9pIpDZoCnQeKf0c6xLZANKpX8wD1B7aDN3tJEOoqICO7UXatTgW4JCrVWrA.png?r=8e9",
     "ffab4de0-65db-11e8-af4b-0e966de53ba2": "https://occ-0-8782-2219.1.nflxso.net/dnm/api/v6/vN7bi_My87NPKvsBoib006Llxzg/AAAABcVV_NR2NYQfrQuF8Rs_scuVHACfS7lXoRv3OOHRVYLkniRhwy6cSSnNeUCzGBnzc8BSafTig2aH0VfSfUAm6atHsmZFPe5LHg.png?r=ddb",
     "ffab4de1-65db-11e8-af4b-0e966de53ba2": "https://occ-0-8782-2219.1.nflxso.net/dnm/api/v6/vN7bi_My87NPKvsBoib006Llxzg/AAAABSyUpuIwb3UR0bVhvH3aPxqweka643-DYTPZs4nIuvsrLK4t8cdVBQAbMt9u6aozHmS9m2dUGQSLWLn1Ejg8M-WSuoYwxH90JQ.png?r=b7b",
+    "7c3b8f60-606d-11e8-8067-0e0ffebbc298": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABSkgLldrcDOy46sWmMEgmpFeJOTaikHVCXpKTHTGhuQON6bHkBJmlbWTZUbgHiqVtm9cB2zb2Wao6TUhE_WzTGspnglzBrMfcQ.png?r=f84",
+    "866a17f0-221a-11f1-8fb1-0afffb8d9f1d": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABddoZ_iQ_WRD7Fp-VZb2MxqrnkwlyufWQo5w-uPEY8I1iJXmEPci-a7gtZxYvM1100G9QfBYOzxHNI-rRNVx3u8tG3IHQ7_9Hw.png?r=012",
+    "866a6610-221a-11f1-a258-0ecee36bd0e5": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABVfGAdf2T1XDT3EHTf9ZNUDzy3DZC_tUaRcE4EcVNSCAIMg0pk0sUppsv8aEuqYLUicY-oMQs1eOjuNKB2xZV2mSMLra819jog.png?r=04f",
+    "866a17f0-221a-11f1-b552-12980821e0db": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABSpYW5fgzUqfonAaD_HmTZSauTgScVJfAO91e68HuiUR4fCemLdjeFaB72_BVniGnXwsxlbKr4U24EPLkC509TNxTblQWQgwGQ.png?r=cb2",
+    "866a17f2-221a-11f1-b552-12980821e0db": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABadWBx8l9bIJGQjiCbNFXA85AcnnnpZl45jKE8L4dDcUNeWoJnqQXJ-2zCAMv-_DGyAxDsdIKfDZin9gLNti3ehGZ5Amotn32Q.png?r=64e",
+    "868010f0-221a-11f1-9eed-0eeabd561157": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABXSIuCAtzAi7tOp8L2zadY2CJrrAfdTJBeF7yLwaUN-TTAzBH0bU4dXGpfH0jnRh_XQsYxv9jqDPFJFo20kn_768Trg-bt9aVA.png?r=da5",
+    "866a6610-221a-11f1-ae19-120a67f64111": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABaPcCGPQK1ScD5DsC_VRkytzCe49APvRwpDts0v3_8ccj-JH917xW8UVEpYybpTS4PhW2ot001F6bkvtGORmCzibqXImue9xWg.png?r=3d9",
+    "866a3f00-221a-11f1-8616-126330ccac6d": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABfOE7yaCr4CWBLczjW93UCi4uhOmyjkSJe_TprY3udZJUP4-x0sDBiTQThBEXeoyI-7T2XfvkuUoHz50zYEKXEJ70lgl9mRdnw.png?r=a52",
+    "b5b786f9-91c3-11f1-aa87-0e7e270e54fb": "https://occ-0-1001-2433.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABbcwmHpV4_r22UzawF9miQ8626j4iSIQWz3-XxoE6THIaG3uF8SOdfnqIhs9qQRzlqtqgiajbZMIx2iYwUs7ICPrnfZc4WeBLQ.png?r=9e9",
+    "b5b7ae00-91c3-11f1-bdfa-0affef471bb1": "https://occ-0-1001-2433.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABV8PR1iuZOBPzlfzZwwKQZeMm1P-CmpD96uAJzCoWZvRY2oPy4TGFIEfl-RK9dwNVPHlRfehq0umY0lmWki90MZN5r1po5f-tw.png?r=5c6",
+    "b5a29f60-91c3-11f1-aa87-0e7e270e54fb": "https://occ-0-1001-2433.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABWOIpXYoad5XwbOwwLlwIlHi3aZvJfSiyEK4DAaWT9ErwA5Ge1Hv83h9AZ4XjscTSbf5IaudESw54xuAhXFyjJKX8UHebGANEA.png?r=e6a",
+    "b5a1dc11-91c3-11f1-9909-122796170fc3": "https://occ-0-1001-2433.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABfKAy20me0FnIYDRoJWdSWuFMD462EbzyQ2UXmla4sy3t1SyaVU25lXLn2Mt0OS65tw0Opa1Tzj_QsV3qqJa5BVH3GzUb9wN_w.png?r=4c8",
+    "b5a20320-91c3-11f1-bdfa-0affef471bb1": "https://occ-0-1001-2433.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABaUDPqozSyEVD41wruRF-pC_BREepBACXPwvxk61OWchrxyDzipHJ5y4TUH27zHBIhQJD1n959Chs8Vb35i5WbksUWyePnmmzw.png?r=e2d",
+    "b5b64e70-91c3-11f1-aa87-0e7e270e54fb": "https://occ-0-1001-2433.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABThc2ZahfG2saG1UHrGRn21MjRbtEvkmJrFIdgoKza12xftVeJxSBZmp2ZaCM-rTdTBQvnJgkE5NELd0NS2QI5gU_Qp1GzGk6g.png?r=e43",
+    "b5b5d940-91c3-11f1-bba8-0affc3b8a647": "https://occ-0-1001-2433.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABefsYg4hkV51jfd84FhJrgMBS5ZROHlF3d-8uhewFXzXcbruLPKvkkqn7KBECqwmPz5nZlTu6LlFdqVjUvuCnH7R79BEwj46zA.png?r=44c",
+    "b5a1dc10-91c3-11f1-952b-0affefd66861": "https://occ-0-1001-2433.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABTBiVcEgZoyHduOjEy6FFyOURGxod-zJr2u3QZxsvaBfzGwNvuvvmD_Q340F2vuSgonzv3Sd3YZrRm4eNns9N3EYF2Vw5EWwyA.png?r=be8",
+    "b5a25140-91c3-11f1-8092-0affe9332b47": "https://occ-0-1001-2433.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABQ-7Yroy6_euPZMkd8K8hwT7lKTYkgSi6arqHx1IXqzciGEisRWBvKdtI2EdGGQ2NEZmaEbqfAnpo0ixxPebZ-Wm7JpLZ-rddw.png?r=db5",
+    "a3d3d231-7987-11f1-bd67-12cd0382d26d": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABYrk4vD1LMLA7LQTg7m-NmsUOmz2cdmRLsFGLW2Lh6-2_ahpJnwr724x-mEgjuR6wJoNz5jujyoYKTF-80PwlZWnNZExi1jCtQ.png?r=215",
+    "a3d42050-7987-11f1-a82f-0afff59bf9b1": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABV_-pEF3osObDQSByce6rayQry7UZP1aSHE8WlctZFevfyBiZJM6hXhZJ9ePmF0qpxlSdlOdrzX60pIQLjL8x_k5HJzZQh-CjA.png?r=e8f",
+    "a3b8f730-7987-11f1-8201-0ecdc6237597": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABaDzGwvCwFuxOpwjd8rg6QDvDuvGxpbNY3Y0szoYOwqBlnw2c0BseTI_0sUHJiJx_KJwT-PWj7pzBhxmW3tnDvqis8du8CAaBw.png?r=905",
+    "a3ba56c0-7987-11f1-a69c-0ef0933a70e5": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABaF4RRMLNImxEQp08Hzxcus1OwALpzExhjCMArf81j5SkrDsQLMcRj4nAJuh-D4DuKlZ_CqxZ3feU8PV0F9djxoe8ppNG4QSpw.png?r=9d4",
+    "a3ba56c0-7987-11f1-a327-0ec58d637eed": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABeZDFyPSQbQzXeQKc-AC9ezpv1PDtu9YJ9xqPwE285QuGAykSc1Yb3g39ySMyrACzy9k7CrehuWLoRq4w-NpYpX4f_atZPNNLA.png?r=4c9",
+    "a3b91e40-7987-11f1-ba76-0ec461c33a95": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABVGLszBZFUDT1ynGi9x-95ClRQx026eZRtNMpFkLZfP6FPPiPtQgYbFv1syVrCzXoPq3rDLS43CtMq4iNz_DznrFwBo3dS03Sw.png?r=17f",
+    "a3d2e7d0-7987-11f1-b24f-0afffb48e505": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABemDJdRE3RI_3-SPkK6U7GgTa8paEny0v2a68Sp2uzHkzCDhx6PZIE8_voyOACpQyy9y_LKY_w9vAQVcMlXukOm6acHLEhr1Ig.png?r=cb1",
+    "a3cf3e50-7987-11f1-978e-1202d408864b": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABVDN5AGTa5DBFUVmz42Mh-PY17oWVmlpfQeciNHyocpuwXi4RNjAsdf5Lsn1Jn-vVf4LLC1tJsf7QPjXCJoUMAH2LB2eyc8Npw.png?r=f1a",
+    "a3ba7dd0-7987-11f1-83f2-0e7045805353": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABawq-xbv9oS1fra9EEy_8dELzbK0zf_EthzT7cGtVJjQIRelAFxO69Pe9dEV5s1TSrikS5Z7SzDe0hos8qMq0n-5VLWi44h7pg.png?r=806",
+    "a3b8f730-7987-11f1-9ae1-12f3a37143a1": "https://occ-0-37-33.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABT6LUHj7Ubk75y55_XhTGWwxK7MkuGXP1eT4pH0a9zFt_1i3xykdaZohyS7Rm23a11ZKKd03A_rtpIP1FrDMkd5X848xji4Afg.png?r=ba1",
+    "44992950-69dc-11e8-ad1d-0ad2c4ea918a": "https://occ-0-873-2219.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABWm0HfkwK1VeYx4T5iL1l7U7GkRRj4hXtfIO05kqutKUNd0zfyYenFDVU1mrUEG8meI1Fm_-G9ZE74DRkU5R3fLSGCbFIl7b2A.png?r=538",
+    "44a1dbe0-69dc-11e8-ad1d-0ad2c4ea918a": "https://occ-0-873-2219.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABarM00cpcokOq_2EDMd3V3p_nnwBuG5VIdnNmARlmUE8vSfOfPnB8xmJVVDm2V05cwa7QvIBaTh57qF8UPWuJ7ixBAlegoZkFQ.png?r=0f6",
   };
 
   // ═══════════════════════════════════════════════════════════════
@@ -2744,7 +2826,14 @@ const ICON_DATABASE = {
   //  NETFLIX API INTERACTION
   // ═══════════════════════════════════════════════════════════════
 
-  // Extract profiles from the page's Netflix data
+  // Profile ID of the edit page we're on, or null
+  function getEditProfileId() {
+    const match = window.location.pathname.match(/\/settings\/profile\/edit\/([a-zA-Z0-9_-]+)/);
+    return match ? match[1] : null;
+  }
+
+  // Extract profiles from the page's Netflix data.
+  // `name` is the real profile name or '' if unknown, never a placeholder.
   async function getProfiles() {
     // Try getting profiles from the Netflix page reactContext / global state
     try {
@@ -2768,19 +2857,17 @@ const ICON_DATABASE = {
           const href = link.getAttribute('href');
           const match = href.match(/\/settings\/profile\/edit\/([a-zA-Z0-9_-]+)/);
           if (match) {
-            const nameEl = link.querySelector('.profile-name') || link;
+            const nameEl = link.querySelector('.profile-name');
             profiles.push({
               id: match[1],
-              name: nameEl.textContent.trim() || `Profile ${profiles.length + 1}`
+              name: nameEl ? nameEl.textContent.trim() : '',
+              label: link.textContent.trim()
             });
           }
         });
         if (profiles.length) return profiles;
       }
     } catch (e) { /* ignore */ }
-
-    // Also try: if we're on a profile edit page, extract from URL
-    const urlMatch = window.location.pathname.match(/\/settings\/profile\/edit\/([a-zA-Z0-9_-]+)/);
 
     // Try to get profiles from Netflix's internal API
     try {
@@ -2790,20 +2877,11 @@ const ICON_DATABASE = {
         if (data && data.profiles) {
           return data.profiles.map(p => ({
             id: p.guid || p.profileGuid || p.rawGuid,
-            name: p.firstName || p.profileName || 'Profile'
+            name: p.firstName || p.profileName || ''
           }));
         }
       }
     } catch (e) { /* ignore */ }
-
-    // Fallback: if on edit page, use current profile
-    if (urlMatch) {
-      const nameInput = document.querySelector('input[name="profile-name"]');
-      return [{
-        id: urlMatch[1],
-        name: nameInput ? nameInput.value : 'Current Profile'
-      }];
-    }
 
     return [];
   }
@@ -2826,25 +2904,27 @@ const ICON_DATABASE = {
       throw new Error("Authentication failed. Make sure you're logged in to Netflix.");
     }
 
-    // Step 2: We need the profile name. Try to get it.
-    let profileName = "User";
+    // Step 2: The mutation overwrites the name, so it must be this profile's own.
+    let profileName = '';
     let gender = "UNSPECIFIED";
 
-    const nameInput = document.querySelector('input[name="profile-name"]');
-    if (nameInput) {
-      profileName = nameInput.value;
-    } else {
-      // Try to fetch from profile data
+    // The name field on screen only counts if we're editing this same profile
+    if (getEditProfileId() === profileId) {
+      profileName = document.querySelector('input[name="profile-name"]')?.value || '';
+    }
+    if (!profileName) {
       try {
         const profileResp = await fetch(`/settings/profile/edit/${profileId}`, { credentials: 'include' });
         if (profileResp.ok) {
           const html = await profileResp.text();
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(html, 'text/html');
-          const nameEl = doc.querySelector('input[name="profile-name"]');
-          if (nameEl) profileName = nameEl.value;
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          profileName = doc.querySelector('input[name="profile-name"]')?.value || '';
         }
       } catch (e) { /* ignore */ }
+    }
+    if (!profileName) profileName = profiles.find(p => p.id === profileId)?.name || '';
+    if (!profileName) {
+      throw new Error("Couldn't read this profile's name, so nothing was changed. Open that profile's edit page and try again.");
     }
 
     // Step 3: GraphQL mutation
@@ -2903,88 +2983,7 @@ const ICON_DATABASE = {
   // ═══════════════════════════════════════════════════════════════
 
   let selectedKey = null;
-  let selectedCard = null;
   let profiles = [];
-  let avatarImageCache = Object.assign({}, AVATAR_IMAGE_URLS);
-
-  // Try to load avatar images from Netflix's avatar browsing API
-  async function loadAvatarImages() {
-    try {
-      // Fetch the profile edit page to get the BUILD_IDENTIFIER for the API
-      const editResp = await fetch(window.location.href, { credentials: 'include' });
-      const pageHtml = await editResp.text();
-
-      // Extract the authURL from Netflix page data
-      const authMatch = pageHtml.match(/"authURL"\s*:\s*"([^"]+)"/);
-      const buildMatch = pageHtml.match(/"BUILD_IDENTIFIER"\s*:\s*"([^"]+)"/);
-      if (!authMatch) return;
-
-      const authURL = authMatch[1];
-      const buildId = buildMatch ? buildMatch[1] : 'vb47f9d50';
-
-      // Call Netflix's pathEvaluator to get available avatars with image URLs
-      const paths = [
-        '["avatars","nrdp","byCategory",{"from":0,"to":100},"summary"]',
-        '["avatars","nrdp","byCategory",{"from":0,"to":100},"avatarItem",{"from":0,"to":100},["url","avatarName","avatarKey"]]'
-      ];
-
-      for (const pathStr of paths) {
-        try {
-          const resp = await fetch(`/nq/website/memberapi/${buildId}/pathEvaluator?path=${encodeURIComponent(pathStr)}&authURL=${encodeURIComponent(authURL)}`, {
-            credentials: 'include',
-            headers: { 'Accept': 'application/json' }
-          });
-
-          if (!resp.ok) continue;
-          const data = await resp.json();
-
-          // Parse Falcor JSON Graph response
-          if (data && data.value) {
-            parseAvatarData(data.value);
-          } else if (data && data.jsonGraph) {
-            parseAvatarData(data.jsonGraph);
-          }
-        } catch (e) { /* continue trying */ }
-      }
-
-      // If we got any images, re-render
-      if (Object.keys(avatarImageCache).length > 0) {
-        renderIcons();
-      }
-    } catch (e) {
-      console.log('[RNFI] Could not load avatar images from Netflix API:', e.message);
-    }
-  }
-
-  function parseAvatarData(data) {
-    try {
-      const avatars = data.avatars;
-      if (!avatars || !avatars.nrdp || !avatars.nrdp.byCategory) return;
-      const byCategory = avatars.nrdp.byCategory;
-
-      for (const catKey in byCategory) {
-        const cat = byCategory[catKey];
-        if (!cat || !cat.avatarItem) continue;
-        for (const itemKey in cat.avatarItem) {
-          const item = cat.avatarItem[itemKey];
-          if (item && item.url && item.url.value) {
-            // Extract UUID from avatarKey to use as cache key
-            const key = item.avatarKey && item.avatarKey.value;
-            if (key) {
-              const uuid = key.split('|')[1];
-              if (uuid) avatarImageCache[uuid] = item.url.value;
-            }
-          } else if (item && item.url && typeof item.url === 'string') {
-            const key = item.avatarKey;
-            if (key) {
-              const uuid = (typeof key === 'string' ? key : key.value || '').split('|')[1];
-              if (uuid) avatarImageCache[uuid] = item.url;
-            }
-          }
-        }
-      }
-    } catch (e) { /* parsing failed, no images */ }
-  }
 
   function createUI() {
     // Inject styles
@@ -3137,7 +3136,7 @@ const ICON_DATABASE = {
         const color = getColorForString(icon.key);
         const initials = getInitials(icon.name);
         const isSelected = selectedKey === icon.key;
-        const imgUrl = avatarImageCache[uuid] || '';
+        const imgUrl = AVATAR_IMAGE_URLS[uuid] || '';
 
         html += `<div class="rnfi-card${isSelected ? ' selected' : ''}" data-key="${escapeAttr(icon.key)}" data-name="${escapeAttr(icon.name)}" data-show="${escapeAttr(category)}">
           <div class="rnfi-icon-circle" style="background-color: ${color} !important;">
@@ -3166,10 +3165,9 @@ const ICON_DATABASE = {
 
   function selectIcon(card) {
     // Deselect previous
-    if (selectedCard) selectedCard.classList.remove('selected');
+    document.querySelectorAll('.rnfi-card.selected').forEach(c => c.classList.remove('selected'));
 
     selectedKey = card.dataset.key;
-    selectedCard = card;
     card.classList.add('selected');
 
     const name = card.dataset.name;
@@ -3189,8 +3187,8 @@ const ICON_DATABASE = {
       showStatus('Please enter an avatar key.', 'error');
       return;
     }
-    if (!key.startsWith('AVATAR|')) {
-      showStatus('Invalid key format. Keys should start with "AVATAR|".', 'error');
+    if (!/^(AVATAR\||icon\d+$)/.test(key)) {
+      showStatus('Invalid key format. Keys should start with "AVATAR|" (or be a legacy "iconNN" key).', 'error');
       return;
     }
     await applyAvatarKey(key);
@@ -3200,16 +3198,11 @@ const ICON_DATABASE = {
     const profileSelect = document.getElementById('rnfi-profile-select');
     const profileId = profileSelect.value;
 
-    if (!profileId) {
-      // Try to get it from the current URL
-      const urlMatch = window.location.pathname.match(/\/settings\/profile\/edit\/([a-zA-Z0-9_-]+)/);
-      if (!urlMatch) {
-        showStatus('No profile selected. Please navigate to a profile edit page or select a profile from the dropdown.', 'error');
-        return;
-      }
+    const targetProfileId = profileId || getEditProfileId();
+    if (!targetProfileId) {
+      showStatus('No profile selected. Please navigate to a profile edit page or select a profile from the dropdown.', 'error');
+      return;
     }
-
-    const targetProfileId = profileId || window.location.pathname.split('/')[4];
 
     showStatus('Updating profile icon...', 'info');
     document.getElementById('rnfi-apply').disabled = true;
@@ -3226,7 +3219,8 @@ const ICON_DATABASE = {
       }, 500);
     } catch (err) {
       showStatus(`Error: ${err.message}`, 'error');
-      document.getElementById('rnfi-apply').disabled = false;
+    } finally {
+      document.getElementById('rnfi-apply').disabled = !selectedKey;
     }
   }
 
@@ -3246,33 +3240,19 @@ const ICON_DATABASE = {
     const profileSelect = document.getElementById('rnfi-profile-select');
     profileSelect.innerHTML = '';
 
-    if (profiles.length === 0) {
-      // Check if we're on an edit page
-      const urlMatch = window.location.pathname.match(/\/settings\/profile\/edit\/([a-zA-Z0-9_-]+)/);
-      if (urlMatch) {
-        const nameInput = document.querySelector('input[name="profile-name"]');
-        const opt = document.createElement('option');
-        opt.value = urlMatch[1];
-        opt.textContent = nameInput ? nameInput.value : 'Current Profile';
-        profileSelect.appendChild(opt);
-      } else {
-        const opt = document.createElement('option');
-        opt.value = '';
-        opt.textContent = 'Navigate to profile edit page first';
-        profileSelect.appendChild(opt);
-      }
-    } else {
-      profiles.forEach(p => {
-        const opt = document.createElement('option');
-        opt.value = p.id;
-        opt.textContent = p.name;
-        profileSelect.appendChild(opt);
-      });
-    }
+    profiles.forEach((p, i) => {
+      profileSelect.add(new Option(p.label || p.name || `Profile ${i + 1}`, p.id));
+    });
 
-    // Try to load real avatar images from Netflix API (async, re-renders when done)
-    if (Object.keys(avatarImageCache).length === 0) {
-      loadAvatarImages();
+    const editId = getEditProfileId();
+    if (editId) {
+      if (!profiles.some(p => p.id === editId)) {
+        const nameInput = document.querySelector('input[name="profile-name"]');
+        profileSelect.add(new Option(nameInput?.value || 'Current Profile', editId));
+      }
+      profileSelect.value = editId;
+    } else if (profiles.length === 0) {
+      profileSelect.add(new Option('Navigate to profile edit page first', ''));
     }
   }
 

@@ -1,8 +1,8 @@
 # Bring Back Netflix Icons
 
-> A powerful userscript that brings back **985 retired Netflix profile icons** across 103 shows and categories — set server-side, so they appear on every device you own.
+> A powerful userscript that brings back **1028 retired Netflix profile icons** across 108 shows and categories — set server-side, so they appear on every device you own.
 > 
-[![Version](https://img.shields.io/badge/Version-v1.0.0-red?style=flat-square)](https://github.com/Angel2mp3)
+[![Version](https://img.shields.io/badge/Version-v3.6.0-red?style=flat-square)](https://github.com/Angel2mp3)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Installs](assets/installs.svg)](https://userscript-install-tracker.vercel.app/api/count?repo=BringBackNetflixIcons)
 
@@ -24,7 +24,7 @@ This script surfaces a browseable gallery of those retired icons and applies the
 
 ## Features
 
-- **985 retired icons** across **103 shows and categories**
+- **1028 retired icons** across **108 shows and categories**
 - Browse gallery organized by show with icon images and character names
 - **Search** by icon name or show
 - **Filter** by show/category dropdown
@@ -35,7 +35,7 @@ This script surfaces a browseable gallery of those retired icons and applies the
 
 ### Shows & Categories Included
 
-A Series of Unfortunate Events, Arcane: League of Legends, Asterix & Obelix, Avatar: The Last Airbender, B: The Beginning, Beauty in Black, Big Mouth, BoJack Horseman, Bridgerton, Bright, Bubble, Captain Underpants, Christmas Chronicles 2, Cobra Kai, Cowboy Bebop, Dark, Elite, Emily in Paris, Fuller House, Gabby's Dollhouse, Heartstopper, Heartbreak High, Jurassic World: Chaos Theory, KPop Demon Hunters, Leo, Lost in Space, Lupin, Maya and the Three, Money Heist (La Casa de Papel), My Little Pony, Netflix Classic Icons, On My Block, One Piece, Orange Is the New Black, Outer Banks, Over The Moon, Pokémon Concierge, Project Mc2, Queer Eye, Santa Clarita Diet, Sesame Street, Sex Education, Shadow and Bone, Shaun the Sheep, She-Ra, Sonic Prime, Spirit Riding Free, Spy Kids: Armageddon, Squid Game, Stranger Things, Super Monsters, The Believers, The Crown, The Dark Crystal, The Dragon Prince, The Sandman, The Sea Beast, The Umbrella Academy, The Witcher, Transformers: War for Cybertron, True and the Rainbow Kingdom, Vivo, Voltron, Wednesday, and more.
+A Series of Unfortunate Events, Arcane: League of Legends, Asterix & Obelix, Avatar: The Last Airbender, B: The Beginning, Beauty in Black, BTS, Big Mouth, BoJack Horseman, Bridgerton, Bright, Bubble, Captain Underpants, Christmas Chronicles 2, Cobra Kai, Cowboy Bebop, Dark, Elite, Emily in Paris, Fuller House, Gabby's Dollhouse, Heartstopper, Heartbreak High, House of Cards, Jurassic World: Chaos Theory, KPop Demon Hunters, Leo, Little House on the Prairie, Lost in Space, Lupin, Maya and the Three, Money Heist (La Casa de Papel), My Little Pony, Netflix Classic Icons, Okja, On My Block, One Piece, Orange Is the New Black, Outer Banks, Over The Moon, Pokémon Concierge, Project Mc2, Queer Eye, Santa Clarita Diet, Sesame Street, Sex Education, Shadow and Bone, Shaun the Sheep, She-Ra, Sonic Prime, Spirit Riding Free, Spy Kids: Armageddon, Squid Game, Stranger Things, Super Monsters, The Believers, The Crown, The Dark Crystal, The Dragon Prince, The Gentlemen, The Sandman, The Sea Beast, The Umbrella Academy, The Witcher, Transformers: War for Cybertron, True and the Rainbow Kingdom, Vivo, Voltron, Wednesday, and more.
 
 ---
 
@@ -71,7 +71,7 @@ Click the button above — your userscript manager will automatically detect the
 Have an avatar key from an external source?
 
 1. Open the modal → click **Manual Key Entry**
-2. Paste the key in the format: `AVATAR|UUID|locale|country|showId`
+2. Paste the key in the format: `AVATAR|UUID|locale|country|showId` (legacy keys such as `icon36` also work)
 3. Click **Apply Icon**
 
 ---
